@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f1e8"><title>Meow Diary — 猫咪日记</title>
+<style>
+:root{--bg:#f5f2eb;--paper:#fffdf8;--ink:#30372f;--muted:#8b9187;--sage:#8b9c83;--sage2:#e7ede2;--line:#e9e5dc;--orange:#d9a477}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer;border:0}.wrap{max-width:1040px;margin:auto;padding:28px 22px 50px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:28px}.brand{font-family:Georgia,serif;font-size:24px;letter-spacing:.4px}.brand small{display:block;font:11px sans-serif;color:var(--muted);letter-spacing:2px;margin-top:4px}.date{font-size:12px;color:var(--muted)}.layout{display:grid;grid-template-columns:1.2fr .8fr;gap:20px}.card{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 8px 30px #655b4510}.stage{min-height:470px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 75%,#e8eadf 0,#f7f5ed 56%,#fffdf8 100%)}.eyebrow{font-size:10px;letter-spacing:2.5px;color:var(--muted);text-transform:uppercase}.cat-wrap{width:min(280px,80%);margin:20px auto 8px;filter:drop-shadow(0 14px 8px #5b594522)}.cat-wrap svg{width:100%;height:auto;overflow:visible}.cat-name{font:26px Georgia,serif;margin:4px 0}.mood{font-size:12px;color:var(--muted)}.bubble{position:absolute;top:56px;right:30px;background:white;padding:10px 14px;border-radius:16px;font-size:12px;box-shadow:0 5px 20px #0000000b}.section-title{font:18px Georgia,serif;margin:0 0 16px}.stats{display:grid;gap:13px;margin:18px 0}.stat-head{display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px}.track{height:7px;border-radius:10px;background:#efede6;overflow:hidden}.fill{height:100%;border-radius:10px;background:var(--sage);transition:width .3s}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.action{background:var(--sage2);border-radius:14px;padding:13px 6px;color:#52604c;font-size:12px}.action span{display:block;font-size:21px;margin-bottom:5px}.action:active{transform:scale(.97)}.side{display:grid;gap:20px;align-content:start}.coins{display:flex;justify-content:space-between;align-items:center}.pill{background:#f4eee4;color:#96714f;border-radius:30px;padding:7px 11px;font-size:12px}.custom-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.swatch{height:39px;border-radius:12px;border:2px solid transparent}.swatch.active{border-color:var(--ink);outline:2px solid white}.collars{display:flex;gap:8px;flex-wrap:wrap}.choice{background:#f1efe8;border-radius:30px;padding:8px 12px;font-size:12px;color:#666}.choice.active{background:var(--sage2);color:#455640;box-shadow:inset 0 0 0 1px #aab8a2}.name-row{display:flex;gap:8px}.name-row input{min-width:0;flex:1;border:1px solid var(--line);border-radius:12px;background:white;padding:11px;color:var(--ink);outline:none}.primary{background:var(--ink);color:white;border-radius:12px;padding:0 16px;font-size:12px}.diary{font-size:12px;color:#73796f;line-height:1.7;max-height:130px;overflow:auto}.entry{padding:9px 0;border-bottom:1px solid var(--line)}.entry:last-child{border:0}.reset{margin-top:15px;background:transparent;color:#a0a399;font-size:11px;text-decoration:underline}.footer{text-align:center;color:#a5a69c;font-size:10px;letter-spacing:1px;margin-top:24px}
+@media(max-width:720px){.wrap{padding:20px 14px 36px}.layout{grid-template-columns:1fr}.stage{min-height:400px}.side{grid-template-columns:1fr}.top{margin-bottom:18px}.card{padding:19px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand">Meow Diary<small>A LITTLE WORLD FOR TWO</small></div><div class="date" id="today"></div></header>
+<div class="layout">
+<section>
+<div class="card stage"><div class="eyebrow">YOUR LITTLE COMPANION</div><div class="bubble" id="speech">今天也要一起玩呀！</div>
+<div class="cat-wrap"><svg viewBox="0 0 300 280" role="img" aria-label="你的卡通猫咪">
+<ellipse cx="150" cy="253" rx="83" ry="13" fill="#c9cbbd" opacity=".45"/>
+<path d="M82 172 Q50 178 53 214 Q56 245 91 230" fill="none" stroke="#b9a18c" stroke-width="15" stroke-linecap="round" id="tail"/>
+<ellipse cx="151" cy="192" rx="78" ry="63" id="body" fill="#d9b99d"/>
+<path d="M92 91 L83 25 Q82 15 94 23 L137 62 Q153 57 169 62 L211 23 Q222 16 220 29 L211 96" id="head" fill="#d9b99d" stroke="#b99c82" stroke-width="3" stroke-linejoin="round"/>
+<path d="M98 54 L105 85 L128 69Z M202 54 L195 85 L172 69Z" fill="#e9a9a5"/>
+<ellipse cx="150" cy="117" rx="66" ry="57" fill="#d9b99d" id="face"/>
+<path d="M119 113 Q130 101 140 113 M161 113 Q173 101 183 113" fill="none" stroke="#51483f" stroke-width="5" stroke-linecap="round"/>
+<path d="M146 128 Q150 124 154 128 Q150 136 146 128" fill="#bd8581"/><path d="M150 135 Q144 145 135 139 M150 135 Q156 145 165 139" fill="none" stroke="#66554c" stroke-width="2" stroke-linecap="round"/>
+<g stroke="#897766" stroke-width="1.6" opacity=".8"><path d="M113 132 L77 126 M113 139 L77 144 M187 132 L223 126 M187 139 L223 144"/></g>
+<path d="M111 173 Q150 188 189 173" fill="none" stroke="#b58e79" stroke-width="3" opacity=".55"/>
+<path d="M118 190 Q150 212 182 190" fill="none" stroke="#f2dfc9" stroke-width="9" stroke-linecap="round" opacity=".8"/>
+<path id="collar" d="M91 169 Q150 190 209 169" fill="none" stroke="#8b9c83" stroke-width="10" stroke-linecap="round"/>
+<circle id="tag" cx="150" cy="185" r="7" fill="#e2bd79"/>
+</svg></div><div class="cat-name" id="catName">Mochi</div><div class="mood" id="mood">心情很好 · 想和你待一会儿</div></div>
+<div class="card" style="margin-top:18px"><h2 class="section-title">照顾一下</h2><div class="stats">
+<div><div class="stat-head"><span>🍚 饱腹感</span><b id="hungerText">82%</b></div><div class="track"><div class="fill" id="hungerBar" style="width:82%"></div></div></div>
+<div><div class="stat-head"><span>♡ 快乐值</span><b id="happyText">88%</b></div><div class="track"><div class="fill" id="happyBar" style="width:88%"></div></div></div>
+<div><div class="stat-head"><span>✦ 活力值</span><b id="energyText">76%</b></div><div class="track"><div class="fill" id="energyBar" style="width:76%"></div></div></div></div>
+<div class="actions"><button class="action" onclick="act('feed')"><span>🥣</span>喂食</button><button class="action" onclick="act('play')"><span>🧶</span>玩耍</button><button class="action" onclick="act('rest')"><span>☁️</span>休息</button></div></div>
+</section>
+<aside class="side">
+<div class="card"><div class="coins"><h2 class="section-title" style="margin:0">猫咪造型</h2><span class="pill">✧ 自定义</span></div><p class="eyebrow" style="margin:20px 0 10px">COAT COLOR</p><div class="custom-grid" id="colors"></div><p class="eyebrow" style="margin:20px 0 10px">COLLAR STYLE</p><div class="collars" id="collars"></div><p class="eyebrow" style="margin:20px 0 10px">NAME YOUR CAT</p><div class="name-row"><input id="nameInput" maxlength="12" placeholder="给猫咪起个名字"><button class="primary" onclick="renameCat()">保存</button></div></div>
+<div class="card"><h2 class="section-title">今日小日记</h2><div class="diary" id="diary"></div><button class="reset" onclick="resetGame()">重新开始这段旅程</button></div>
+</aside></div><div class="footer">MADE WITH ♡ · MEOW DIARY</div></main>
+<script>
+const defaults={name:'Mochi',coat:'#d9b99d',collar:'#8b9c83',hunger:82,happy:88,energy:76,diary:[],last:Date.now()};
+let s;try{s={...defaults,...JSON.parse(localStorage.getItem('meow-diary-save')||'{}')}}catch{s={...defaults}}
+const coats=[['奶油橘','#d9b99d'],['牛奶白','#eee5d5'],['雾霾灰','#aeb5b5'],['焦糖棕','#a8795e'],['薄荷绿','#a9bba5']];
+const collarOpts=[['鼠尾草绿','#8b9c83'],['玫瑰粉','#d99b9b'],['海盐蓝','#8faebe'],['香槟金','#c8a66b'],['不戴项圈','none']];
+function save(){s.last=Date.now();localStorage.setItem('meow-diary-save',JSON.stringify(s))}
+function render(){document.getElementById('catName').textContent=s.name;document.getElementById('nameInput').value=s.name;['head','body','face'].forEach(id=>document.getElementById(id).setAttribute('fill',s.coat));document.getElementById('tail').setAttribute('stroke',s.coat);document.getElementById('collar').setAttribute('stroke',s.collar==='none'?'transparent':s.collar);document.getElementById('tag').setAttribute('fill',s.collar==='none'?'transparent':s.collar);[['hunger','hunger'],['happy','happy'],['energy','energy']].forEach(([k,id])=>{document.getElementById(k+'Text').textContent=Math.round(s[k])+'%';document.getElementById(k+'Bar').style.width=s[k]+'%'});let mood=s.happy>70?'心情很好 · 想和你待一会儿':s.happy>35?'有一点无聊 · 陪我玩吧':'有点低落 · 需要你的关心';document.getElementById('mood').textContent=mood;document.getElementById('diary').innerHTML=s.diary.slice(0,6).map(x=>'<div class="entry">'+x+'</div>').join('')||'今天还没有记录。和猫咪互动，写下第一篇日记吧。';document.querySelectorAll('.swatch').forEach(x=>x.classList.toggle('active',x.dataset.color===s.coat));document.querySelectorAll('.choice').forEach(x=>x.classList.toggle('active',x.dataset.collar===s.collar))}
+document.getElementById('colors').innerHTML=coats.map(([n,c])=>'<button class="swatch" title="'+n+'" aria-label="'+n+'" data-color="'+c+'" style="background:'+c+'" onclick="s.coat=\''+c+'\';save();render()"></button>').join('');
+document.getElementById('collars').innerHTML=collarOpts.map(([n,c])=>'<button class="choice" data-collar="'+c+'" onclick="s.collar=\''+c+'\';save();render()">'+n+'</button>').join('');
+function note(t){s.diary.unshift(new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'})+' · '+t);s.diary=s.diary.slice(0,12)}
+function act(a){let speech='';if(a==='feed'){s.hunger=Math.min(100,s.hunger+24);s.happy=Math.min(100,s.happy+3);speech='好吃！谢谢你～';note('给 '+s.name+' 准备了香喷喷的食物。')}if(a==='play'){if(s.energy<15){speech='我有点累啦，先休息一下吧。'}else{s.happy=Math.min(100,s.happy+19);s.energy=Math.max(0,s.energy-16);s.hunger=Math.max(0,s.hunger-8);speech='再来一次！喵呜！';note('和 '+s.name+' 一起玩了逗猫棒。')}}if(a==='rest'){s.energy=Math.min(100,s.energy+28);speech='呼噜……好舒服。';note(s.name+' 舒舒服服地休息了一会儿。')}document.getElementById('speech').textContent=speech;save();render()}
+function renameCat(){let v=document.getElementById('nameInput').value.trim();if(v){s.name=v;note('给猫咪取名为 '+v+'。');save();render();document.getElementById('speech').textContent='我喜欢这个名字！'}}
+function resetGame(){if(confirm('确定重新开始吗？当前猫咪数据会被清空。')){localStorage.removeItem('meow-diary-save');s={...defaults,diary:[]};render()}}
+let elapsed=Math.min(12,(Date.now()-s.last)/3600000);s.hunger=Math.max(0,s.hunger-elapsed*2);s.energy=Math.max(0,s.energy-elapsed*1.2);s.happy=Math.max(0,s.happy-elapsed*.7);save();render();
+document.getElementById('today').textContent=new Date().toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'long'});
+</script></body></html>
