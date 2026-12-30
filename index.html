@@ -8,7 +8,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer;border:0;touch-action:manipulation}button:focus-visible,input:focus-visible{outline:3px solid #9eaf91;outline-offset:3px}.wrap{max-width:1120px;margin:auto;padding:24px 20px 48px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.brand{font:25px Georgia,serif;letter-spacing:.4px}.brand small{display:block;font:10px sans-serif;color:var(--muted);letter-spacing:2px;margin-top:4px}.date{font-size:12px;color:var(--muted)}.hero{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.level{display:flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:10px 14px;font-size:12px}.level strong{font:20px Georgia;color:#8d744b}.xp{width:100px;height:6px;background:#eee9df;border-radius:9px;overflow:hidden;margin-top:5px}.xp i{display:block;height:100%;background:var(--gold)}.wallet{background:#f4eee4;color:#96714f;border-radius:30px;padding:10px 14px;font-size:13px;white-space:nowrap}.tabs{display:flex;gap:8px;overflow:auto;padding:2px 0 12px;margin-bottom:4px}.tab{background:#ebe9e1;color:#74796e;padding:10px 16px;border-radius:30px;font-size:12px;white-space:nowrap}.tab.active{background:var(--ink);color:white}.view{display:none}.view.active{display:block}.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(290px,.85fr);gap:18px}.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow)}.stage{min-height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 78%,#e5e9dc 0,#f7f5ed 58%,#fffdf8 100%)}.stage.room-garden{background:linear-gradient(#e9f1e7 0 65%,#d8e3ce 65%)}.stage.room-sunset{background:linear-gradient(#f5e5d9 0 65%,#ead2b9 65%)}.stage.room-night{background:linear-gradient(#dfe4ee 0 65%,#cbd4e3 65%)}.room-floor{position:absolute;bottom:8%;width:80%;height:13px;border-radius:50%;background:#858c761c;filter:blur(8px)}.room-decor{position:absolute;z-index:0;font-size:42px;filter:drop-shadow(0 5px 5px #0001)}.decor-left{left:8%;bottom:12%}.decor-right{right:8%;bottom:12%}.decor-top{right:12%;top:18%;font-size:30px}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--muted);text-transform:uppercase}.cat-wrap{width:min(270px,72%);margin:18px auto 4px;filter:drop-shadow(0 14px 8px #5b594522);z-index:1;transform-origin:50% 85%;animation:idle 3s ease-in-out infinite}.cat-wrap svg{width:100%;height:auto;overflow:visible}
 .cat-wrap svg #tail{transform-box:fill-box;transform-origin:15% 85%;animation:tailSway 2.4s ease-in-out infinite}
 .cat-wrap svg #head{transform-box:fill-box;transform-origin:50% 90%;animation:headTilt 5s ease-in-out infinite}
-.cat-wrap svg #catEyes{transform-box:fill-box;transform-origin:50% 50%;animation:eyeBlink 5.8s infinite}
+.cat-wrap svg #catEyes{display:inline!important;visibility:visible!important;opacity:1!important;transform:none!important;animation:none!important;isolation:isolate}
 .cat-wrap svg .iris{transition:fill .35s}
 .cat-wrap svg #collar{filter:drop-shadow(0 2px 1px #705d4b22)}
 .cat-wrap svg #tag{transform-box:fill-box;transform-origin:50% 0%;animation:tagSwing 2.4s ease-in-out infinite}
@@ -87,12 +87,12 @@
 <!-- cheek fluff -->
 <path d="M111 184 Q91 176 91 193 Q96 208 119 211 M251 184 Q271 176 271 193 Q266 208 243 211" fill="#d9b99d" stroke="#c5a58a" stroke-width="1.5"/>
 <!-- eye whites, irises, pupils -->
-<g id="catEyes">
+<g id="catEyes" style="display:inline;visibility:visible;opacity:1">
  <path d="M115 151 Q137 119 163 151 Q162 184 139 186 Q115 183 115 151Z" fill="url(#eyeGlass)" stroke="#806b5b" stroke-width="2"/>
  <path d="M198 151 Q224 119 247 151 Q247 183 222 186 Q199 184 198 151Z" fill="url(#eyeGlass)" stroke="#806b5b" stroke-width="2"/>
- <ellipse class="iris" cx="141" cy="155" rx="13" ry="19" fill="#8a6841"/>
+ <ellipse class="iris" cx="141" cy="155" rx="14" ry="20" fill="#8a6841"/>
  <ellipse class="iris" cx="222" cy="155" rx="13" ry="19" fill="#8a6841"/>
- <ellipse cx="142" cy="157" rx="6.4" ry="14" fill="#262a29"/>
+ <ellipse cx="142" cy="157" rx="7.2" ry="15.5" fill="#262a29"/>
  <ellipse cx="223" cy="157" rx="6.4" ry="14" fill="#262a29"/>
  <circle cx="136" cy="147" r="5.2" fill="#fff"/>
  <circle cx="217" cy="147" r="5.2" fill="#fff"/>
@@ -100,7 +100,7 @@
  <circle cx="229" cy="165" r="2.2" fill="#fff" opacity=".85"/>
  <path d="M113 149 Q137 117 165 147 M196 147 Q224 117 249 149" fill="none" stroke="#735d4e" stroke-width="4" stroke-linecap="round"/>
  <path d="M119 143 Q132 132 146 135 M211 135 Q226 132 239 143" fill="none" stroke="#fff" stroke-width="2" opacity=".5" stroke-linecap="round"/>
-</g>
+</g>\n<g id="eyeRims" fill="none" stroke="#665044" stroke-width="2.2" stroke-linecap="round" opacity=".9"><path d="M115 160 Q139 188 163 160 M198 160 Q222 188 247 160"/></g>
 <ellipse cx="111" cy="190" rx="14" ry="8" fill="#e99c9a" opacity=".28"/><ellipse cx="251" cy="190" rx="14" ry="8" fill="#e99c9a" opacity=".28"/>\n<ellipse cx="112" cy="194" rx="17" ry="10" fill="#f28f9d" opacity=".23"/><ellipse cx="250" cy="194" rx="17" ry="10" fill="#f28f9d" opacity=".23"/>
 <path d="M174 184 Q181 177 188 184 Q181 194 174 184Z" fill="#b9787c"/>
 <path d="M181 194 Q175 204 164 199 M181 194 Q187 204 198 199" fill="none" stroke="#74594f" stroke-width="2.5" stroke-linecap="round"/>
