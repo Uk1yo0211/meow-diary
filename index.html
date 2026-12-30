@@ -55,50 +55,44 @@
 <div class="hero"><div class="level"><strong id="levelNum">1</strong><div><b id="levelName">初来乍到</b><div class="xp"><i id="xpBar" style="width:0%"></i></div><small id="xpText" style="color:var(--muted)">0 / 100 EXP</small></div></div><div class="wallet">🪙 <b id="coins">120</b> 金币</div></div>
 <nav class="tabs" aria-label="游戏栏目"><button class="tab active" data-view="home">🏡 猫咪小家</button><button class="tab" data-view="style">🎨 外观 DIY</button><button class="tab" data-view="shop">🛍️ 商店道具</button><button class="tab" data-view="room">🪴 房间装饰</button><button class="tab" data-view="diary">📖 成长日记</button><button class="tab" data-view="save">💾 存档管理</button></nav>
 <section class="view active" id="view-home"><div class="layout"><div><div class="card stage" id="stage"><div class="eyebrow">YOUR LITTLE COMPANION</div><div class="bubble" id="speech">今天也要一起玩呀！</div><div class="room-decor decor-left" id="decorLeft">🪴</div><div class="room-decor decor-right" id="decorRight">🧺</div><div class="room-decor decor-top" id="decorTop">☀️</div><div class="room-floor"></div>
-<div class="cat-wrap" id="catMotion"><svg viewBox="0 0 360 350" role="img" aria-label="黑色圆脸小猫，金色大眼睛">
+<div class="cat-wrap" id="catMotion"><svg viewBox="0 0 360 350" role="img" aria-label="罗小黑风格的黑色猫咪">
 <defs>
- <linearGradient id="furShade" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#414149"/><stop offset=".55" stop-color="#25252c"/><stop offset="1" stop-color="#111116"/></linearGradient>
- <linearGradient id="earShade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d99ba6"/><stop offset="1" stop-color="#a95f70"/></linearGradient>
- <radialGradient id="eyeGlass" cx=".3" cy=".2" r=".8"><stop stop-color="#fffdf2"/><stop offset=".6" stop-color="#f5e8c8"/><stop offset="1" stop-color="#d5bd8c"/></radialGradient>
- <radialGradient id="irisShade" cx=".3" cy=".2" r=".8"><stop stop-color="#f5d77a"/><stop offset=".65" stop-color="#c38b36"/><stop offset="1" stop-color="#795022"/></radialGradient>
+ <linearGradient id="furShade" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#29292e"/><stop offset=".6" stop-color="#111116"/><stop offset="1" stop-color="#08080b"/></linearGradient>
+ <linearGradient id="earShade" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#78965d"/><stop offset="1" stop-color="#405b36"/></linearGradient>
+ <radialGradient id="eyeGlass" cx=".3" cy=".2" r=".8"><stop stop-color="#fffdf2"/><stop offset="1" stop-color="#e8dfc8"/></radialGradient>
+ <radialGradient id="irisShade" cx=".3" cy=".2" r=".8"><stop stop-color="#c7e7dc"/><stop offset="1" stop-color="#4f8d80"/></radialGradient>
  <filter id="softShadow" x="-30%" y="-30%" width="160%" height="170%"><feGaussianBlur stdDeviation="4"/></filter>
 </defs>
-<ellipse cx="181" cy="319" rx="102" ry="12" fill="#29232d" opacity=".18" filter="url(#softShadow)"/>
-<path id="tail" d="M115 275 C70 274 49 247 58 218 C65 194 89 182 109 197 C126 210 117 232 100 233 C88 233 81 222 88 212" fill="none" stroke="#25252c" stroke-width="27" stroke-linecap="round"/>
-<ellipse id="body" cx="184" cy="254" rx="88" ry="76" fill="url(#furShade)" stroke="#17171d" stroke-width="2"/>
-<ellipse cx="184" cy="267" rx="46" ry="45" fill="#55545e" opacity=".18"/>
-<path d="M127 282 Q112 300 126 316 Q142 328 160 310 Q167 298 153 284Z" fill="#292930" stroke="#17171d" stroke-width="2"/>
-<path d="M211 284 Q197 298 204 311 Q222 328 242 316 Q256 300 239 282Z" fill="#292930" stroke="#17171d" stroke-width="2"/>
-<path d="M135 311 Q145 317 154 309 M215 309 Q225 317 234 310" fill="none" stroke="#77747e" stroke-width="2.5" stroke-linecap="round"/>
+<ellipse cx="180" cy="320" rx="83" ry="10" fill="#17151a" opacity=".18" filter="url(#softShadow)"/>
+<path id="tail" d="M218 270 C285 294 319 269 309 236 C302 211 275 209 263 228 C253 244 266 258 279 250" fill="none" stroke="#101014" stroke-width="22" stroke-linecap="round"/>
+<ellipse id="body" cx="180" cy="266" rx="69" ry="61" fill="url(#furShade)" stroke="#08080b" stroke-width="2"/>
+<path d="M130 286 Q117 309 137 320 Q157 326 165 305 Q166 293 151 283Z M195 305 Q203 326 223 320 Q243 309 230 286 L209 283Z" fill="#101014" stroke="#08080b" stroke-width="2"/>
 <g id="head">
- <path id="earLeft" d="M91 121 Q78 56 103 22 Q111 12 120 29 Q142 66 151 113 Q120 95 91 121Z" fill="url(#furShade)" stroke="#17171d" stroke-width="3" stroke-linejoin="round"/>
- <path id="earRight" d="M209 113 Q218 66 240 29 Q249 12 257 22 Q282 56 269 121 Q240 95 209 113Z" fill="url(#furShade)" stroke="#17171d" stroke-width="3" stroke-linejoin="round"/>
- <path d="M101 94 Q91 48 105 38 Q114 34 122 53 Q133 78 139 101Z" fill="url(#earShade)"/>
- <path d="M221 101 Q227 78 238 53 Q246 34 255 38 Q269 48 259 94Z" fill="url(#earShade)"/>
- <path id="face" d="M96 139 Q91 75 180 67 Q269 75 264 139 Q276 184 250 216 Q224 247 180 248 Q136 247 110 216 Q84 184 96 139Z" fill="url(#furShade)" stroke="#17171d" stroke-width="3"/>
- <path d="M111 103 Q126 88 144 96 M216 96 Q234 88 249 103" fill="none" stroke="#686772" stroke-width="4" stroke-linecap="round" opacity=".45"/>
+ <path id="earLeft" d="M101 133 Q85 81 103 62 Q112 55 124 70 Q145 94 150 133 Q125 119 101 133Z" fill="#111116" stroke="#08080b" stroke-width="3" stroke-linejoin="round"/>
+ <path id="earRight" d="M210 133 Q215 94 236 70 Q248 55 257 62 Q275 81 259 133 Q235 119 210 133Z" fill="#111116" stroke="#08080b" stroke-width="3" stroke-linejoin="round"/>
+ <path d="M105 116 Q95 82 108 74 Q116 71 125 87 Q137 107 139 126 Q121 115 105 116Z" fill="url(#earShade)"/>
+ <path d="M221 126 Q223 107 235 87 Q244 71 252 74 Q265 82 255 116 Q239 115 221 126Z" fill="url(#earShade)"/>
+ <path id="face" d="M180 75 C235 75 272 112 273 169 C274 225 235 260 180 260 C125 260 86 225 87 169 C88 112 125 75 180 75Z" fill="url(#furShade)" stroke="#08080b" stroke-width="3"/>
+ <path d="M112 111 Q125 98 140 105 M220 105 Q235 98 248 111" fill="none" stroke="#393940" stroke-width="3" opacity=".45" stroke-linecap="round"/>
  <g id="catEyes">
-  <path d="M112 151 Q137 119 164 151 Q164 184 139 187 Q113 184 112 151Z" fill="url(#eyeGlass)" stroke="#17171d" stroke-width="2"/>
-  <path d="M196 151 Q223 119 248 151 Q247 184 222 187 Q197 184 196 151Z" fill="url(#eyeGlass)" stroke="#17171d" stroke-width="2"/>
-  <ellipse class="iris" cx="141" cy="155" rx="14" ry="20" fill="#c38b36"/>
-  <ellipse class="iris" cx="222" cy="155" rx="14" ry="20" fill="#c38b36"/>
-  <ellipse cx="142" cy="157" rx="6.5" ry="14.5" fill="#17151a"/>
-  <ellipse cx="223" cy="157" rx="6.5" ry="14.5" fill="#17151a"/>
-  <circle cx="136" cy="147" r="5.2" fill="#fff"/><circle cx="217" cy="147" r="5.2" fill="#fff"/>
-  <circle cx="149" cy="165" r="2" fill="#fff" opacity=".85"/><circle cx="230" cy="165" r="2" fill="#fff" opacity=".85"/>
-  <path d="M111 149 Q137 117 166 147 M195 147 Q223 117 249 149" fill="none" stroke="#17171d" stroke-width="4" stroke-linecap="round"/>
+  <ellipse cx="143" cy="169" rx="31" ry="37" fill="url(#eyeGlass)"/>
+  <ellipse cx="217" cy="169" rx="31" ry="37" fill="url(#eyeGlass)"/>
+  <ellipse class="iris" cx="143" cy="169" rx="23" ry="29" fill="#4f8d80"/>
+  <ellipse class="iris" cx="217" cy="169" rx="23" ry="29" fill="#4f8d80"/>
+  <ellipse cx="143" cy="171" rx="16" ry="23" fill="#08090b"/>
+  <ellipse cx="217" cy="171" rx="16" ry="23" fill="#08090b"/>
+  <ellipse cx="135" cy="157" rx="7" ry="9" fill="#fff"/>
+  <ellipse cx="209" cy="157" rx="7" ry="9" fill="#fff"/>
+  <circle cx="151" cy="181" r="3.2" fill="#fff" opacity=".9"/>
+  <circle cx="225" cy="181" r="3.2" fill="#fff" opacity=".9"/>
  </g>
- <ellipse cx="157" cy="200" rx="18" ry="12" fill="#77727b" opacity=".42"/><ellipse cx="203" cy="200" rx="18" ry="12" fill="#77727b" opacity=".42"/>
- <ellipse cx="162" cy="201" rx="17" ry="13" fill="#f5eee8"/><ellipse cx="198" cy="201" rx="17" ry="13" fill="#f5eee8"/>
- <path d="M173 191 Q180 185 187 191 Q180 201 173 191Z" fill="#d58d9b"/>
- <path d="M180 200 Q172 211 161 205 M180 200 Q188 211 199 205" fill="none" stroke="#55424b" stroke-width="2.5" stroke-linecap="round"/>
- <g fill="none" stroke="#a39aa4" stroke-width="1.5" stroke-linecap="round"><path d="M119 199 L83 192 M119 205 L84 211 M241 199 L277 192 M241 205 L276 211"/></g>
+ <ellipse cx="180" cy="211" rx="3.2" ry="2.4" fill="#09090d"/>
+ <path d="M180 214 Q175 220 169 217 M180 214 Q185 220 191 217" fill="none" stroke="#09090d" stroke-width="2" stroke-linecap="round"/>
  <path id="marking" d="" fill="none" stroke="#77727d" stroke-width="6" stroke-linecap="round"/>
- <path d="M111 115 Q118 106 128 103 M249 115 Q242 106 232 103" fill="none" stroke="#77727d" stroke-width="2.5" opacity=".4" stroke-linecap="round"/>
 </g>
-<g id="frontPaws"><path d="M128 283 Q118 304 137 315 Q154 321 162 304 Q165 292 151 285Z" fill="#292930" stroke="#17171d" stroke-width="2"/><path d="M207 285 Q194 296 202 313 Q217 324 237 314 Q250 303 235 283Z" fill="#292930" stroke="#17171d" stroke-width="2"/><path d="M135 309 Q145 315 154 307 M211 309 Q222 316 233 308" fill="none" stroke="#77747e" stroke-width="2.5" stroke-linecap="round"/></g>
-<path id="collar" d="M111 240 Q180 271 251 240" fill="none" stroke="#8b9c83" stroke-width="10" stroke-linecap="round"/>
-<path id="tag" d="M180 255 L189 264 L180 276 L171 264Z" fill="#e2bd79" stroke="#fff" stroke-width="1.5"/>
+<g id="frontPaws"><ellipse cx="143" cy="306" rx="17" ry="13" fill="#111116"/><ellipse cx="217" cy="306" rx="17" ry="13" fill="#111116"/></g>
+<path id="collar" d="M119 258 Q180 280 241 258" fill="none" stroke="#8b9c83" stroke-width="9" stroke-linecap="round"/>
+<path id="tag" d="M180 271 L187 278 L180 286 L173 278Z" fill="#e2bd79" stroke="#fff" stroke-width="1.2"/>
 </svg></div><div class="cat-name" id="catName">Mochi</div><div class="mood" id="mood">心情很好 · 想和你待一会儿</div><div class="pet-meta"><span class="mini-pill" id="ageLabel">🐾 第 1 天</span><span class="mini-pill" id="bondLabel">♡ 亲密度 0</span></div></div>
 <div class="card" style="margin-top:14px"><h2 class="section-title">照顾一下</h2><div class="stats"><div><div class="stat-head"><span>🍚 饱腹感</span><b id="hungerText">82%</b></div><div class="track"><div class="fill" id="hungerBar" style="width:82%"></div></div></div><div><div class="stat-head"><span>♡ 快乐值</span><b id="happyText">88%</b></div><div class="track"><div class="fill" id="happyBar" style="width:88%"></div></div></div><div><div class="stat-head"><span>✦ 活力值</span><b id="energyText">76%</b></div><div class="track"><div class="fill" id="energyBar" style="width:76%"></div></div></div></div><div class="actions"><button class="action" onclick="act('feed')"><span>🥣</span>喂食</button><button class="action" onclick="act('play')"><span>🧶</span>玩耍</button><button class="action" onclick="act('rest')"><span>☁️</span>休息</button><button class="action" onclick="act('pet')"><span>🤍</span>摸摸头</button><button class="action" onclick="act('hug')"><span>🫂</span>抱抱</button><button class="action secondary" onclick="act('trick')"><span>🐾</span>训练</button></div></div></div>
 <aside class="side"><div class="card"><h2 class="section-title">成长状态</h2><div class="stat-head"><span>⭐ 成长经验</span><b id="expLabel">0 EXP</b></div><div class="track"><div class="fill" id="expBar" style="width:0%"></div></div><div class="stat-head" style="margin-top:14px"><span>💗 亲密关系</span><b id="affectionLabel">0 / 100</b></div><div class="track"><div class="fill" id="affectionBar" style="width:0%"></div></div><p class="notice" id="growthHint">多陪伴猫咪互动，一起成长吧。</p></div><div class="card"><h2 class="section-title">随身小包</h2><div class="inventory" id="inventory"></div><p class="notice">购买的道具会保存在这里，点击即可使用。</p></div></aside></div></section>
