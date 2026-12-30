@@ -25,6 +25,29 @@
 @keyframes idle{50%{transform:translateY(-5px) rotate(-1deg)}}@keyframes hop{0%,100%{transform:translateY(0)}40%{transform:translateY(-30px) rotate(-7deg)}70%{transform:translateY(-5px) rotate(7deg)}}@keyframes eat{50%{transform:translateY(7px) scaleY(.96)}}@keyframes breathe{50%{transform:scale(1.025,.98)}}@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}@keyframes love{50%{transform:scale(1.08) translateY(-9px)}}@keyframes rise{0%{opacity:0;transform:translateY(10px) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translateY(-75px) scale(1.2)}}
 @media(max-width:760px){.wrap{padding:17px 13px calc(32px + env(safe-area-inset-bottom))}.layout{grid-template-columns:1fr}.stage{min-height:360px}.card{padding:17px;border-radius:19px}.top{margin-bottom:14px}.brand{font-size:22px}.hero{align-items:stretch}.level{flex:1}.xp{width:80px}.bubble{top:30px;right:12px;font-size:11px}.cat-wrap{width:min(245px,68%)}.side{gap:12px}.shop-list{grid-template-columns:repeat(2,minmax(0,1fr))}.actions{gap:7px}.action{min-height:68px}.tabs{position:sticky;top:0;z-index:10;background:var(--bg);padding:8px 0}.date{font-size:10px}}@media(max-width:370px){.wallet{padding:9px;font-size:11px}.level{padding:8px}.shop-list{gap:8px}.swatches{gap:5px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* 更细腻的角色动作：耳朵、身体与爪子的独立动画 */
+.cat-wrap svg #earLeft{transform-box:fill-box;transform-origin:75% 90%;animation:earIdle 4.8s ease-in-out infinite}
+.cat-wrap svg #earRight{transform-box:fill-box;transform-origin:25% 90%;animation:earIdle 5.4s ease-in-out infinite reverse}
+.cat-wrap svg #frontPaws{transform-box:fill-box;transform-origin:50% 15%;animation:pawIdle 3s ease-in-out infinite}
+.cat-wrap svg #body{transform-box:fill-box;transform-origin:50% 75%;animation:bodyBreath 3.2s ease-in-out infinite}
+.cat-wrap.playing svg #earLeft,.cat-wrap.playing svg #earRight{animation:earPlay .32s ease-in-out infinite alternate}
+.cat-wrap.playing svg #frontPaws,.cat-wrap.happy svg #frontPaws{animation:pawPlay .42s ease-in-out 3}
+.cat-wrap.love svg #head{animation:headLove .55s ease-in-out 3}
+.cat-wrap.love svg #earLeft,.cat-wrap.love svg #earRight{animation:earLove .5s ease-in-out 3}
+.cat-wrap.eating svg #head{animation:headEat .22s ease-in-out 7}
+.cat-wrap.sleeping svg #frontPaws{animation:pawSleep 2.2s ease-in-out infinite}
+.cat-wrap.sleeping svg #body{animation:bodySleep 2.2s ease-in-out infinite}
+@keyframes earIdle{0%,88%,100%{transform:rotate(0)}92%{transform:rotate(-8deg)}96%{transform:rotate(4deg)}}
+@keyframes earPlay{from{transform:rotate(-13deg)}to{transform:rotate(13deg)}}
+@keyframes earLove{0%,100%{transform:rotate(0)}50%{transform:rotate(-16deg)}}
+@keyframes pawIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(1.5px)}}
+@keyframes pawPlay{0%,100%{transform:translateY(0) rotate(0)}45%{transform:translateY(-10px) rotate(-5deg)}}
+@keyframes pawSleep{0%,100%{transform:translateY(0)}50%{transform:translateY(2px)}}
+@keyframes bodyBreath{0%,100%{transform:scale(1,1)}50%{transform:scale(1.012,1.018)}}
+@keyframes bodySleep{0%,100%{transform:scale(1,1)}50%{transform:scale(1.025,.985)}}
+@keyframes headLove{0%,100%{transform:rotate(0)}35%{transform:rotate(-5deg) translateY(-2px)}70%{transform:rotate(4deg)}}
+@keyframes headEat{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(5px) rotate(2deg)}}
 </style>
 </head>
 <body><main class="wrap">
@@ -48,11 +71,16 @@
 <path d="M121 285 Q137 303 153 302 M218 300 Q238 294 250 278" fill="none" stroke="#fff" stroke-width="3" opacity=".25" stroke-linecap="round"/>
 <path d="M126 270 Q111 296 126 310 Q141 320 154 305" fill="#d9b99d" stroke="#b99c82" stroke-width="2"/>
 <path d="M211 290 Q221 316 242 309 Q255 302 247 282" fill="#d9b99d" stroke="#b99c82" stroke-width="2"/>
+<g id="frontPaws">
+ <path d="M128 286 Q119 306 136 315 Q151 321 160 307 Q164 298 155 290" fill="#e5c9b0" stroke="#b99c82" stroke-width="2"/>
+ <path d="M208 290 Q199 303 207 315 Q221 323 237 313 Q245 304 235 290" fill="#e5c9b0" stroke="#b99c82" stroke-width="2"/>
+ <path d="M133 310 Q143 315 151 308 M214 311 Q224 316 233 309" fill="none" stroke="#fff" stroke-width="2" opacity=".55" stroke-linecap="round"/>
+</g>
 <path d="M122 274 Q135 286 151 283 M211 283 Q229 288 244 275" fill="none" stroke="#fff" stroke-width="3" opacity=".35" stroke-linecap="round"/>
 <!-- ears and head -->
 <path id="head" d="M91 139 C82 99 78 42 94 27 Q103 17 116 32 L153 78 Q181 65 209 78 L246 32 Q259 17 270 31 Q283 51 269 139 Q285 174 265 211 Q240 257 181 258 Q120 257 95 211 Q76 175 91 139Z" fill="#d9b99d" stroke="#b99c82" stroke-width="2.5" stroke-linejoin="round"/>
-<path d="M102 54 Q101 43 109 52 L143 89 Q125 96 111 119Z" fill="url(#earShade)"/>
-<path d="M259 54 Q260 43 252 52 L219 89 Q237 96 250 119Z" fill="url(#earShade)"/>
+<path id="earLeft" d="M102 54 Q101 43 109 52 L143 89 Q125 96 111 119Z" fill="url(#earShade)"/>
+<path id="earRight" d="M259 54 Q260 43 252 52 L219 89 Q237 96 250 119Z" fill="url(#earShade)"/>
 <path d="M109 58 Q115 46 126 64 M251 58 Q245 46 234 64" fill="none" stroke="#fff" stroke-width="3" opacity=".4" stroke-linecap="round"/>
 <path id="face" d="M99 153 Q98 92 181 88 Q264 92 263 153 Q265 229 181 242 Q97 229 99 153Z" fill="#d9b99d"/>
 <path d="M102 151 Q101 94 181 91 Q260 92 260 151 Q263 224 181 235 Q100 224 102 151Z" fill="url(#furShade)"/>
